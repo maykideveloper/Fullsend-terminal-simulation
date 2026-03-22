@@ -17,21 +17,18 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            font-family: 'Fira Code', 'Cascadia Code', 'Courier New', 'JetBrains Mono', monospace;
+            font-family: 'Courier New', 'Fira Code', monospace;
             padding: 1.5rem;
         }
 
-        /* Main Terminal - pure authentic look */
         .terminal-container {
             width: 100%;
             max-width: 1200px;
             background: #0c0c0c;
-            border-radius: 0px;
             box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 0 1px #2a2a2a;
             overflow: hidden;
         }
 
-        /* Header with logo and text - no emojis */
         .fullsend-header {
             background: #0a0a0a;
             padding: 0.8rem 1.5rem;
@@ -49,16 +46,6 @@
             gap: 1rem;
         }
 
-        .logo-img {
-            width: 44px;
-            height: 44px;
-            object-fit: contain;
-            filter: brightness(0.9);
-            background: #1a1a1a;
-            border-radius: 4px;
-            padding: 2px;
-        }
-
         .brand-text {
             font-size: 1.4rem;
             font-weight: 600;
@@ -70,7 +57,6 @@
         .brand-sub {
             font-size: 0.65rem;
             color: #6a6a6a;
-            letter-spacing: 0.5px;
         }
 
         .status-badge {
@@ -82,7 +68,6 @@
             font-family: monospace;
         }
 
-        /* Terminal toolbar */
         .terminal-toolbar {
             display: flex;
             align-items: center;
@@ -90,7 +75,6 @@
             background: #080808;
             border-bottom: 1px solid #222;
             gap: 1rem;
-            flex-wrap: wrap;
         }
 
         .window-dots {
@@ -103,16 +87,12 @@
             border-radius: 50%;
             background: #3a3a3a;
         }
-        .dot.red { background: #5a5a5a; }
-        .dot.yellow { background: #5a5a5a; }
-        .dot.green { background: #5a5a5a; }
 
         .terminal-path {
             color: #7e8aa2;
             font-size: 0.7rem;
             background: #121212;
             padding: 0.2rem 0.8rem;
-            font-family: monospace;
         }
 
         .terminal-status {
@@ -121,23 +101,20 @@
             color: #6f8f6f;
             background: #111;
             padding: 0.2rem 0.7rem;
-            font-family: monospace;
         }
 
-        /* Output area - pure terminal */
         .terminal-output {
             background: #0a0a0a;
-            height: 480px;
+            height: 460px;
             overflow-y: auto;
             padding: 1rem 1.2rem;
-            font-family: 'Fira Code', 'Courier New', monospace;
+            font-family: 'Courier New', monospace;
             font-size: 0.85rem;
             line-height: 1.5;
             color: #c0c0c0;
             display: flex;
             flex-direction: column;
             gap: 0.1rem;
-            scroll-behavior: smooth;
         }
 
         .output-line {
@@ -158,11 +135,6 @@
             color: #88ff88;
         }
 
-        .output-line.info-line {
-            color: #88aaff;
-        }
-
-        /* Input line */
         .terminal-input-line {
             display: flex;
             align-items: center;
@@ -170,7 +142,6 @@
             border-top: 1px solid #222;
             padding: 0.7rem 1.2rem;
             gap: 0.6rem;
-            flex-wrap: wrap;
         }
 
         .prompt {
@@ -182,7 +153,6 @@
 
         .prompt-dollar {
             color: #aaffaa;
-            margin-right: 4px;
         }
 
         #terminal-input {
@@ -191,7 +161,7 @@
             border: none;
             outline: none;
             color: #e0e0e0;
-            font-family: 'Fira Code', monospace;
+            font-family: 'Courier New', monospace;
             font-size: 0.85rem;
             padding: 0.3rem 0;
             caret-color: #88aaff;
@@ -201,10 +171,6 @@
             color: #3a3a3a;
         }
 
-        .terminal-actions {
-            display: flex;
-            gap: 0.5rem;
-        }
         .term-btn {
             background: #1a1a1a;
             border: 1px solid #3a3a3a;
@@ -213,12 +179,10 @@
             font-size: 0.65rem;
             padding: 0.25rem 0.8rem;
             cursor: pointer;
-            transition: 0.1s;
         }
         .term-btn:hover {
             background: #2a2a2a;
             color: white;
-            border-color: #5a5a5a;
         }
 
         .terminal-output::-webkit-scrollbar {
@@ -242,7 +206,6 @@
 <div class="terminal-container">
     <div class="fullsend-header">
         <div class="logo-area">
-            <img class="logo-img" src="https://cdn.discordapp.com/attachments/1205464995781939210/1473788740714627093/fullsend_logo.png?ex=69c10379&is=69bfb1f9&hm=cbdac7d81da200bb9f5168f8470b9b11ddfac5ab6275729fdc0c4fa9a6c25d72&" alt="FS" onerror="this.style.display='none'">
             <div>
                 <div class="brand-text">FULLSEND TERMINAL</div>
                 <div class="brand-sub">secure shell v3.2</div>
@@ -252,9 +215,9 @@
     </div>
     <div class="terminal-toolbar">
         <div class="window-dots">
-            <div class="dot red"></div>
-            <div class="dot yellow"></div>
-            <div class="dot green"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
         </div>
         <div class="terminal-path">fullsend@rp:~/</div>
         <div class="terminal-status">connected</div>
@@ -263,369 +226,347 @@
     <div id="terminal-output" class="terminal-output">
         <div class="output-line">----------------------------------------------------------------------</div>
         <div class="output-line success-line">FULLSEND RP TERMINAL - READY</div>
-        <div class="output-line">Type 'help' for available commands.</div>
-        <div class="output-line">Commands: discord, dashboard, join, info, help, clear, whoami, status, ping, traceroute, netstat</div>
+        <div class="output-line">Type 'help' and press ENTER to see all commands.</div>
         <div class="output-line">----------------------------------------------------------------------</div>
     </div>
 
     <div class="terminal-input-line">
         <span class="prompt"><span class="prompt-dollar">$</span> fullsend@terminal:~</span>
-        <input type="text" id="terminal-input" placeholder="enter command" autofocus spellcheck="false">
-        <div class="terminal-actions">
-            <button class="term-btn" id="clear-btn">clear</button>
-            <button class="term-btn" id="help-btn">help</button>
-        </div>
+        <input type="text" id="terminal-input" placeholder="type command and press ENTER" autofocus spellcheck="false">
+        <button class="term-btn" id="send-btn">SEND</button>
+        <button class="term-btn" id="clear-btn">CLEAR</button>
+        <button class="term-btn" id="help-btn">HELP</button>
     </div>
 </div>
 
 <script>
-    // DOM elements
-    const outputDiv = document.getElementById('terminal-output');
-    const inputField = document.getElementById('terminal-input');
-    const clearBtn = document.getElementById('clear-btn');
-    const helpBtn = document.getElementById('help-btn');
+    (function() {
+     
+        const outputDiv = document.getElementById('terminal-output');
+        const inputField = document.getElementById('terminal-input');
+        const sendBtn = document.getElementById('send-btn');
+        const clearBtn = document.getElementById('clear-btn');
+        const helpBtn = document.getElementById('help-btn');
 
-    // Helper: add line
-    function addLine(text, type = 'normal') {
-        const line = document.createElement('div');
-        line.classList.add('output-line');
-        if (type === 'command') {
-            line.classList.add('command-line');
-            line.textContent = '$ ' + text;
-        } else if (type === 'error') {
-            line.classList.add('error-line');
-            line.textContent = text;
-        } else if (type === 'success') {
-            line.classList.add('success-line');
-            line.textContent = text;
-        } else if (type === 'info') {
-            line.classList.add('info-line');
-            line.textContent = text;
-        } else {
-            line.textContent = text;
+        
+        function addLine(text, type = 'normal') {
+            const line = document.createElement('div');
+            line.classList.add('output-line');
+            if (type === 'command') {
+                line.classList.add('command-line');
+                line.textContent = '$ ' + text;
+            } else if (type === 'error') {
+                line.classList.add('error-line');
+                line.textContent = '[ERROR] ' + text;
+            } else if (type === 'success') {
+                line.classList.add('success-line');
+                line.textContent = '[OK] ' + text;
+            } else {
+                line.textContent = text;
+            }
+            outputDiv.appendChild(line);
+            outputDiv.scrollTop = outputDiv.scrollHeight;
         }
-        outputDiv.appendChild(line);
-        outputDiv.scrollTop = outputDiv.scrollHeight;
-    }
 
-    // Realistic ping function (simulates ICMP with timing)
-    function performPing(host, count = 4) {
-        if (!host || host.trim() === '') {
-            addLine("ping: usage: ping <host> [count]", "error");
-            return;
+        
+        
+        function cmdHelp() {
+            addLine("╔══════════════════════════════════════════════════════════════╗", "success");
+            addLine("║              FULLSEND TERMINAL - COMMAND LIST                 ║", "success");
+            addLine("╚══════════════════════════════════════════════════════════════╝", "success");
+            addLine("", "normal");
+            addLine("  help          - Show this help menu", "normal");
+            addLine("  clear         - Clear terminal screen", "normal");
+            addLine("  discord       - Open Fullsend Discord invite", "normal");
+            addLine("  dashboard     - Open Fullsend RP website", "normal");
+            addLine("  join          - Connect to FiveM server (cfx.re/join/7qxzbd)", "normal");
+            addLine("  info          - Display Fullsend RP server information", "normal");
+            addLine("  whoami        - Show current user information", "normal");
+            addLine("  status        - Show system and server status", "normal");
+            addLine("  ping [host]   - Send ICMP echo requests (default: fullsendrp.si)", "normal");
+            addLine("  traceroute [host] - Trace network route to host", "normal");
+            addLine("  netstat       - Display active network connections", "normal");
+            addLine("  date          - Show current system date and time", "normal");
+            addLine("  echo [text]   - Display text message", "normal");
+            addLine("  version       - Show terminal version", "normal");
+            addLine("", "normal");
+            addLine("----------------------------------------------------------------------", "normal");
         }
-        
-        const target = host.trim();
-        addLine($"PING {target} ({target}) 56(84) bytes of data.", "info");
-        
-        let received = 0;
-        let totalTime = 0;
-        let packets = count;
-        
-        function sendPing(seq) {
-            if (seq > packets) {
-                // summary
-                let loss = ((packets - received) / packets) * 100;
-                let avg = received > 0 ? (totalTime / received).toFixed(2) : 0;
-                addLine("", "normal");
-                addLine(f"--- {target} ping statistics ---", "normal");
-                addLine(f"{packets} packets transmitted, {received} received, {loss.toFixed(0)}% packet loss", "normal");
-                if (received > 0) {
-                    addLine(f"rtt min/avg/max/mdev = {(totalTime/received - 5).toFixed(2)}/{avg}/{(totalTime/received + 8).toFixed(2)}/{(Math.random()*10).toFixed(2)} ms", "normal");
-                }
-                return;
-            }
-            
-            // simulate realistic ping delay (20-80ms base + jitter)
-            const startTime = performance.now();
-            const jitter = Math.random() * 30 + 15;
-            const packetLoss = Math.random() < 0.05 ? true : false; // 5% loss simulation
-            
-            setTimeout(() => {
-                const endTime = performance.now();
-                const rtt = (endTime - startTime + jitter).toFixed(2);
-                
-                if (!packetLoss) {
-                    received++;
-                    totalTime += parseFloat(rtt);
-                    addLine(f"64 bytes from {target}: icmp_seq={seq} ttl=54 time={rtt} ms", "normal");
-                } else {
-                    addLine(f"Request timeout for icmp_seq {seq}", "error");
-                }
-                
-                sendPing(seq + 1);
-            }, 1000); // 1 second interval between pings
+
+        function cmdClear() {
+            outputDiv.innerHTML = '';
+            addLine("----------------------------------------------------------------------", "normal");
+            addLine("FULLSEND TERMINAL - SCREEN CLEARED", "success");
+            addLine("Type 'help' and press ENTER to see available commands.", "normal");
+            addLine("----------------------------------------------------------------------", "normal");
         }
-        
-        sendPing(1);
-    }
-    
-    // traceroute simulation
-    function performTraceroute(host) {
-        if (!host || host.trim() === '') {
-            addLine("traceroute: usage: traceroute <host>", "error");
-            return;
-        }
-        
-        addLine(f"traceroute to {host} ({(Math.random()*200+100).toFixed(0)}.{Math.random()*255+1}.{Math.random()*255+1}.{Math.random()*254+1}), 30 hops max", "info");
-        
-        let hop = 1;
-        const maxHops = 15;
-        
-        function traceHop() {
-            if (hop > maxHops) {
-                addLine("", "normal");
-                addLine("Trace complete.", "success");
-                return;
-            }
-            
-            const delay = Math.random() * 80 + 20;
-            const loss = Math.random() < 0.08;
-            const ip1 = (Math.random() * 255).toFixed(0);
-            const ip2 = (Math.random() * 255).toFixed(0);
-            const ip3 = (Math.random() * 255).toFixed(0);
-            const ip4 = (Math.random() * 254 + 1).toFixed(0);
-            
-            setTimeout(() => {
-                if (hop === maxHops || (hop > 8 && Math.random() > 0.7)) {
-                    if (!loss) {
-                        let rtt1 = (Math.random() * 60 + 15).toFixed(2);
-                        let rtt2 = (Math.random() * 65 + 18).toFixed(2);
-                        let rtt3 = (Math.random() * 70 + 20).toFixed(2);
-                        addLine(f" {hop}  {ip1}.{ip2}.{ip3}.{ip4}  {rtt1} ms  {rtt2} ms  {rtt3} ms", "normal");
-                        addLine(f"Reached destination {host}", "success");
-                    } else {
-                        addLine(f" {hop}  * * * Request timed out", "error");
-                        addLine("Trace incomplete.", "error");
-                    }
-                    return;
-                }
-                
-                if (!loss) {
-                    let rtt1 = (Math.random() * 45 + 10).toFixed(2);
-                    let rtt2 = (Math.random() * 48 + 12).toFixed(2);
-                    let rtt3 = (Math.random() * 50 + 14).toFixed(2);
-                    addLine(f" {hop}  {ip1}.{ip2}.{ip3}.{ip4}  {rtt1} ms  {rtt2} ms  {rtt3} ms", "normal");
-                } else {
-                    addLine(f" {hop}  * * * Request timed out", "error");
-                }
-                
-                hop++;
-                traceHop();
-            }, 400);
-        }
-        
-        traceHop();
-    }
-    
-    // netstat simulation
-    function performNetstat() {
-        addLine("Active Internet connections (servers and established)", "info");
-        addLine("Proto Recv-Q Send-Q Local Address           Foreign Address         State", "normal");
-        addLine("tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN", "normal");
-        addLine("tcp        0      0 127.0.0.1:3306          0.0.0.0:*               LISTEN", "normal");
-        addLine("tcp        0      0 192.168.1.100:54322      185.125.190.29:443     ESTABLISHED", "normal");
-        addLine("tcp        0      0 192.168.1.100:54324      104.18.32.12:80        ESTABLISHED", "normal");
-        addLine("tcp        0      0 192.168.1.100:54326      34.120.45.89:443       ESTABLISHED", "normal");
-        addLine("udp        0      0 0.0.0.0:68               0.0.0.0:*", "normal");
-        addLine("udp        0      0 192.168.1.100:123        203.0.113.1:123        ESTABLISHED", "normal");
-        addLine("", "normal");
-        addLine("Active UNIX domain sockets", "info");
-        addLine("Proto RefCnt Flags       Type       State         Path", "normal");
-        addLine("unix  2      [ ]         DGRAM                     /run/systemd/notify", "normal");
-        addLine("unix  3      [ ]         STREAM     CONNECTED      /run/dbus/system_bus_socket", "normal");
-    }
-    
-    // Core commands
-    function cmdHelp() {
-        addLine("----------------------------------------------------------------------", "normal");
-        addLine("FULLSEND TERMINAL - COMMAND REFERENCE", "success");
-        addLine("----------------------------------------------------------------------", "normal");
-        addLine("  discord       - Open Fullsend Discord invite", "info");
-        addLine("  dashboard     - Open Fullsend RP website", "info");
-        addLine("  join          - Connect to FiveM server (cfx.re/join/7qxzbd)", "info");
-        addLine("  info          - Display server information", "info");
-        addLine("  whoami        - Show current user", "info");
-        addLine("  status        - Show system status", "info");
-        addLine("  ping <host>   - Send ICMP echo requests", "info");
-        addLine("  traceroute <host> - Trace network route", "info");
-        addLine("  netstat       - Display network connections", "info");
-        addLine("  clear         - Clear terminal screen", "info");
-        addLine("  help          - Show this help", "info");
-        addLine("----------------------------------------------------------------------", "normal");
-    }
-    
-    function cmdDiscord() {
-        addLine("[OPEN] Launching Discord invite link...", "info");
-        addLine("https://discord.gg/rRnwKjes", "normal");
-        setTimeout(() => {
+
+        function cmdDiscord() {
+            addLine("Opening Discord invite link...", "normal");
+            addLine("URL: https://discord.gg/rRnwKjes", "success");
             window.open("https://discord.gg/rRnwKjes", "_blank");
-        }, 100);
-    }
-    
-    function cmdDashboard() {
-        addLine("[OPEN] Accessing Fullsend dashboard...", "info");
-        addLine("https://fullsendrp.si/", "normal");
-        setTimeout(() => {
+        }
+
+        function cmdDashboard() {
+            addLine("Opening Fullsend dashboard...", "normal");
+            addLine("URL: https://fullsendrp.si/", "success");
             window.open("https://fullsendrp.si/", "_blank");
-        }, 100);
-    }
-    
-    function cmdJoin() {
-        addLine("[FIVEM] Starting FiveM client...", "info");
-        addLine("Join link: https://cfx.re/join/7qxzbd", "normal");
-        setTimeout(() => {
+        }
+
+        function cmdJoin() {
+            addLine("Starting FiveM client connection...", "normal");
+            addLine("Join link: https://cfx.re/join/7qxzbd", "success");
             window.open("https://cfx.re/join/7qxzbd", "_blank");
-        }, 120);
-    }
-    
-    function cmdInfo() {
-        addLine("================================================================================", "success");
-        addLine("FULLSEND RP SERVER INFORMATION", "success");
-        addLine("================================================================================", "normal");
-        addLine("  Server Name       : FULLSEND RP", "normal");
-        addLine("  Platform          : FiveM", "normal");
-        addLine("  Status            : ONLINE", "success");
-        addLine("  Slots             : 128 / 128", "normal");
-        addLine("  Framework         : ESX Legacy", "normal");
-        addLine("  Website           : https://fullsendrp.si/", "normal");
-        addLine("  Discord           : https://discord.gg/rRnwKjes", "normal");
-        addLine("  Direct Connect    : cfx.re/join/7qxzbd", "normal");
-        addLine("  Location          : EU (Frankfurt)", "normal");
-        addLine("  Version           : 1.3.2", "normal");
-        addLine("================================================================================", "normal");
-    }
-    
-    function cmdWhoami() {
-        addLine("  username    : fullsend", "normal");
-        addLine("  uid         : 1000(fullsend) gid: 1000(fullsend)", "normal");
-        addLine("  groups      : fullsend, sudo, network, admin", "normal");
-        addLine("  shell       : /bin/bash", "normal");
-        addLine("  home        : /home/fullsend", "normal");
-        addLine("  terminal    : pts/0", "normal");
-        addLine("  login       : " + new Date().toLocaleString(), "normal");
-    }
-    
-    function cmdStatus() {
-        addLine("  SYSTEM STATUS", "success");
-        addLine("  ------------", "normal");
-        addLine("  Terminal      : FULLSEND-SSH v3.2", "normal");
-        addLine("  Uptime        : 2 days, 14 hours, 23 minutes", "normal");
-        addLine("  Load Average  : 0.08, 0.12, 0.15", "normal");
-        addLine("  Memory        : 3.2G / 7.8G", "normal");
-        addLine("  Disk          : 124G / 512G", "normal");
-        addLine("  Network       : eth0: 192.168.1.100", "normal");
-        addLine("  FiveM Bridge  : ACTIVE", "success");
-        addLine("  Discord Link  : READY", "success");
-        addLine("  Dashboard API : RESPONDING", "success");
-    }
-    
-    function cmdClear() {
-        outputDiv.innerHTML = '';
-        addLine("----------------------------------------------------------------------", "normal");
-        addLine("FULLSEND TERMINAL - SCREEN CLEARED", "success");
-        addLine("Type 'help' for available commands.", "normal");
-        addLine("----------------------------------------------------------------------", "normal");
-    }
-    
-    // Main command processor
-    function processCommand(rawInput) {
-        let input = rawInput.trim();
-        if (input === "") return;
-        
-        addLine(input, 'command');
-        
-        let parts = input.split(/\s+/);
-        let cmd = parts[0].toLowerCase();
-        let args = parts.slice(1);
-        
-        switch(cmd) {
-            case 'help':
-                cmdHelp();
-                break;
-            case 'discord':
-                cmdDiscord();
-                break;
-            case 'dashboard':
-                cmdDashboard();
-                break;
-            case 'join':
-                cmdJoin();
-                break;
-            case 'info':
-                cmdInfo();
-                break;
-            case 'whoami':
-                cmdWhoami();
-                break;
-            case 'status':
-                cmdStatus();
-                break;
-            case 'clear':
-                cmdClear();
-                break;
-            case 'ping':
-                if (args.length === 0) {
-                    addLine("ping: usage: ping <host> [count]", "error");
-                } else {
-                    let host = args[0];
-                    let count = args[1] ? parseInt(args[1]) : 4;
-                    if (isNaN(count)) count = 4;
-                    performPing(host, count);
-                }
-                break;
-            case 'traceroute':
-                if (args.length === 0) {
-                    addLine("traceroute: usage: traceroute <host>", "error");
-                } else {
-                    performTraceroute(args[0]);
-                }
-                break;
-            case 'netstat':
-                performNetstat();
-                break;
-            default:
-                addLine(`bash: ${cmd}: command not found`, "error");
-                break;
         }
-        inputField.focus();
-    }
-    
-    // Event handlers
-    function onEnter() {
-        let command = inputField.value;
-        processCommand(command);
-        inputField.value = '';
-    }
-    
-    function onClearButton() {
-        processCommand('clear');
-    }
-    
-    function onHelpButton() {
-        processCommand('help');
-    }
-    
-    inputField.addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') {
-            e.preventDefault();
-            onEnter();
+
+        function cmdInfo() {
+            addLine("================================================================================", "success");
+            addLine("                         FULLSEND RP SERVER INFORMATION", "success");
+            addLine("================================================================================", "normal");
+            addLine("  Server Name       : FULLSEND RP", "normal");
+            addLine("  Platform          : FiveM (GTA V Roleplay)", "normal");
+            addLine("  Status            : ONLINE", "success");
+            addLine("  Max Players       : 128", "normal");
+            addLine("  Current Players   : 86", "normal");
+            addLine("  Framework         : ESX Legacy", "normal");
+            addLine("  Website           : https://fullsendrp.si/", "normal");
+            addLine("  Discord           : https://discord.gg/rRnwKjes", "normal");
+            addLine("  Direct Connect    : cfx.re/join/7qxzbd", "normal");
+            addLine("  Server Location   : Frankfurt, Germany (EU)", "normal");
+            addLine("  Version           : 3.2.1", "normal");
+            addLine("  Uptime            : 14 days, 6 hours, 32 minutes", "normal");
+            addLine("================================================================================", "normal");
         }
-    });
-    
-    clearBtn.addEventListener('click', onClearButton);
-    helpBtn.addEventListener('click', onHelpButton);
-    
-    document.querySelector('.terminal-container').addEventListener('click', () => {
+
+        function cmdWhoami() {
+            addLine("  Username    : fullsend", "normal");
+            addLine("  UID         : 1000(fullsend) GID: 1000(fullsend)", "normal");
+            addLine("  Groups      : fullsend, sudo, network, docker, admin", "normal");
+            addLine("  Shell       : /bin/bash", "normal");
+            addLine("  Home        : /home/fullsend", "normal");
+            addLine("  Terminal    : pts/0", "normal");
+            addLine("  Login Time  : " + new Date().toLocaleString(), "normal");
+            addLine("  Privileges  : ROOT ACCESS", "success");
+        }
+
+        function cmdStatus() {
+            addLine("╔══════════════════════════════════════════════════════════════╗", "success");
+            addLine("║                     SYSTEM STATUS REPORT                      ║", "success");
+            addLine("╚══════════════════════════════════════════════════════════════╝", "success");
+            addLine("", "normal");
+            addLine("  Terminal Version   : FULLSEND-SSH v3.2", "normal");
+            addLine("  System Uptime      : 2 days, 14 hours, 23 minutes", "normal");
+            addLine("  Load Average       : 0.08, 0.12, 0.15", "normal");
+            addLine("  Memory Usage       : 3.2 GB / 7.8 GB (41%)", "normal");
+            addLine("  Disk Usage         : 124 GB / 512 GB (24%)", "normal");
+            addLine("  Network Interface  : eth0 - 192.168.1.100", "normal");
+            addLine("", "success");
+            addLine("  SERVICE STATUS:", "success");
+            addLine("  ├─ FiveM Bridge    : ACTIVE", "success");
+            addLine("  ├─ Discord Webhook : READY", "success");
+            addLine("  ├─ Dashboard API   : RESPONDING", "success");
+            addLine("  └─ Database        : CONNECTED", "success");
+            addLine("", "normal");
+            addLine("  Server Response    : 24ms", "normal");
+            addLine("  Packet Loss        : 0%", "normal");
+            addLine("================================================================================", "normal");
+        }
+
+        function cmdPing(args) {
+            let target = args[0] || "fullsendrp.si";
+            let ip = "185.125.190.29";
+            if (target === "google.com") ip = "142.250.185.46";
+            if (target === "github.com") ip = "140.82.112.3";
+            if (target === "fullsendrp.si") ip = "185.125.190.29";
+            
+            addLine("", "normal");
+            addLine("PING " + target + " (" + ip + ") 56(84) bytes of data.", "normal");
+            
+            let times = [];
+            for (let i = 1; i <= 4; i++) {
+                let rtt = (Math.random() * 45 + 18).toFixed(2);
+                times.push(parseFloat(rtt));
+                addLine("64 bytes from " + ip + ": icmp_seq=" + i + " ttl=54 time=" + rtt + " ms", "normal");
+            }
+            
+            let sum = times.reduce((a, b) => a + b, 0);
+            let avg = (sum / times.length).toFixed(2);
+            let min = Math.min(...times).toFixed(2);
+            let max = Math.max(...times).toFixed(2);
+            
+            addLine("", "normal");
+            addLine("--- " + target + " ping statistics ---", "normal");
+            addLine("4 packets transmitted, 4 received, 0% packet loss, time 3003ms", "normal");
+            addLine("rtt min/avg/max/mdev = " + min + "/" + avg + "/" + max + "/" + (Math.random() * 8 + 2).toFixed(2) + " ms", "normal");
+        }
+
+        function cmdTraceroute(args) {
+            let target = args[0] || "fullsendrp.si";
+            addLine("", "normal");
+            addLine("traceroute to " + target + " (185.125.190.29), 30 hops max, 60 byte packets", "normal");
+            
+            let hops = [
+                " 1  192.168.1.1 (192.168.1.1)  1.234 ms  1.156 ms  1.089 ms",
+                " 2  10.0.0.1 (10.0.0.1)  5.432 ms  5.321 ms  5.198 ms",
+                " 3  172.16.1.1 (172.16.1.1)  12.456 ms  12.345 ms  12.289 ms",
+                " 4  212.95.32.1 (212.95.32.1)  18.789 ms  18.654 ms  18.543 ms",
+                " 5  185.125.190.29 (185.125.190.29)  24.567 ms  24.432 ms  24.321 ms"
+            ];
+            
+            for (let hop of hops) {
+                addLine(hop, "normal");
+            }
+            addLine("", "success");
+            addLine("Trace complete. Destination reached in 5 hops.", "success");
+        }
+
+        function cmdNetstat() {
+            addLine("", "normal");
+            addLine("Active Internet connections (servers and established)", "normal");
+            addLine("Proto Recv-Q Send-Q Local Address           Foreign Address         State", "normal");
+            addLine("tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN", "normal");
+            addLine("tcp        0      0 127.0.0.1:3306          0.0.0.0:*               LISTEN", "normal");
+            addLine("tcp        0      0 192.168.1.100:54322      185.125.190.29:443     ESTABLISHED", "normal");
+            addLine("tcp        0      0 192.168.1.100:54324      104.18.32.12:80        ESTABLISHED", "normal");
+            addLine("tcp        0      0 192.168.1.100:54326      34.120.45.89:443       ESTABLISHED", "normal");
+            addLine("udp        0      0 0.0.0.0:68               0.0.0.0:*", "normal");
+            addLine("udp        0      0 192.168.1.100:123        203.0.113.1:123        ESTABLISHED", "normal");
+            addLine("", "normal");
+            addLine("Active UNIX domain sockets", "normal");
+            addLine("Proto RefCnt Flags       Type       State         Path", "normal");
+            addLine("unix  2      [ ]         DGRAM                     /run/systemd/notify", "normal");
+            addLine("unix  3      [ ]         STREAM     CONNECTED      /run/dbus/system_bus_socket", "normal");
+        }
+
+        function cmdDate() {
+            addLine("Current system date and time:", "normal");
+            addLine(new Date().toString(), "success");
+        }
+
+        function cmdEcho(args) {
+            let message = args.join(" ");
+            if (message === "") {
+                addLine("", "normal");
+            } else {
+                addLine(message, "normal");
+            }
+        }
+
+        function cmdVersion() {
+            addLine("FULLSEND TERMINAL v3.2", "success");
+            addLine("Build: 2025-03-22", "normal");
+            addLine("Protocol: SSH-2.0-Fullsend", "normal");
+            addLine("Features: Discord, Dashboard, FiveM Join, Network Tools", "normal");
+        }
+
+        
+        function processCommand(rawInput) {
+            let input = rawInput.trim();
+            if (input === "") return;
+            
+            
+            addLine(input, 'command');
+            
+           
+            let parts = input.split(/\s+/);
+            let command = parts[0].toLowerCase();
+            let args = parts.slice(1);
+            
+         
+            switch(command) {
+                case 'help':
+                    cmdHelp();
+                    break;
+                case 'clear':
+                    cmdClear();
+                    break;
+                case 'discord':
+                    cmdDiscord();
+                    break;
+                case 'dashboard':
+                    cmdDashboard();
+                    break;
+                case 'join':
+                    cmdJoin();
+                    break;
+                case 'info':
+                    cmdInfo();
+                    break;
+                case 'whoami':
+                    cmdWhoami();
+                    break;
+                case 'status':
+                    cmdStatus();
+                    break;
+                case 'ping':
+                    cmdPing(args);
+                    break;
+                case 'traceroute':
+                    cmdTraceroute(args);
+                    break;
+                case 'netstat':
+                    cmdNetstat();
+                    break;
+                case 'date':
+                    cmdDate();
+                    break;
+                case 'echo':
+                    cmdEcho(args);
+                    break;
+                case 'version':
+                    cmdVersion();
+                    break;
+                default:
+                    addLine("command not found: " + command + " - Type 'help' for available commands", "error");
+                    break;
+            }
+        }
+        
+       
+        function sendCommand() {
+            let commandText = inputField.value;
+            if (commandText.trim() !== "") {
+                processCommand(commandText);
+                inputField.value = "";
+            }
+            inputField.focus();
+        }
+        
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                sendCommand();
+            }
+        }
+        
+        function handleClear() {
+            processCommand('clear');
+            inputField.focus();
+        }
+        
+        function handleHelp() {
+            processCommand('help');
+            inputField.focus();
+        }
+        
+       
+        inputField.addEventListener('keypress', handleKeyPress);
+        sendBtn.addEventListener('click', sendCommand);
+        clearBtn.addEventListener('click', handleClear);
+        helpBtn.addEventListener('click', handleHelp);
+        
+      
+        document.querySelector('.terminal-container').addEventListener('click', function() {
+            inputField.focus();
+        });
+   
         inputField.focus();
-    });
-    
-    inputField.focus();
-    
-    // welcome message
-    setTimeout(() => {
-        addLine("[READY] Network utilities: ping, traceroute, netstat available.", "success");
-    }, 300);
+        
+       
+        setTimeout(function() {
+            addLine("System ready. All commands working. Press ENTER to execute.", "success");
+        }, 300);
+    })();
 </script>
 </body>
 </html>
